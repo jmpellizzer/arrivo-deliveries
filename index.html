@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#f8f5ed">
   <meta name="google-site-verification" content="zJSg6VmwZKbg0JSuTYOlueARlVE03hGpNOqmU0S_BE8">
   <title>Arrivo · Delivery tracking for iPhone</title>
-  <meta name="description" content="Find deliveries from shipping emails, follow carrier updates, and keep a parcel on your iPhone Lock Screen with Arrivo.">
+  <meta name="description" content="Track parcels on iPhone with product photos from order emails, carrier updates, tracking numbers you can copy and Live Activities on your Lock Screen.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Arrivo · Delivery tracking for iPhone">
-  <meta property="og:description" content="Your orders, carrier updates and delivery alerts in one place.">
+  <meta property="og:description" content="See what’s arriving, who’s carrying it and when it reaches your door.">
   <meta property="og:url" content="https://jmpellizzer.github.io/arrivo-deliveries/">
   <meta property="og:image" content="https://jmpellizzer.github.io/arrivo-deliveries/assets/icon.png?v=postage">
   <meta property="og:image:width" content="512">
@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/postage-stamp-48.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/postage-stamp-180.png">
-  <link rel="stylesheet" href="style.css?v=postage">
+  <link rel="stylesheet" href="style.css?v=order-photos">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -32,24 +32,28 @@
       <div class="intro">
         <p class="eyebrow">Delivery tracking for iPhone</p>
         <h1 id="hero-title">Where’s <br>my <em>parcel?</em></h1>
-        <p class="lede">From the first shipping email to the knock at your door. Follow your parcels across shops, inboxes and carriers in one place.</p>
+        <p class="lede">See what’s arriving and who’s carrying it. Arrivo brings product photos, tracking numbers and carrier updates together on your iPhone.</p>
         <a class="action" href="#how">See how it works <span aria-hidden="true">↓</span></a>
-        <p class="release">Arrivo for iPhone is in development.</p>
+        <p class="release">Arrivo for iPhone is in development. Google is reviewing Gmail access.</p>
       </div>
       <div class="showcase">
         <div class="envelope" aria-hidden="true"></div>
+        <!-- Hokusai, The Great Wave off Kanagawa (public domain). Source: https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg -->
+        <img class="art-print" src="assets/wave-print.webp" width="520" height="359" alt="">
         <img class="postage" src="assets/postage-stamp-180.png" width="72" height="72" alt="">
         <fieldset class="screen-picker">
           <legend class="sr-only">Choose an Arrivo screen to preview</legend>
           <input id="show-deliveries" type="radio" name="screen" aria-controls="deliveries-screen" checked><label for="show-deliveries">Deliveries</label>
-          <input id="show-profile" type="radio" name="screen" aria-controls="profile-screen"><label for="show-profile">Profile</label>
+          <input id="show-details" type="radio" name="screen" aria-controls="details-screen"><label for="show-details">Details</label>
           <input id="show-settings" type="radio" name="screen" aria-controls="settings-screen"><label for="show-settings">Settings</label>
+          <input id="show-profile" type="radio" name="screen" aria-controls="profile-screen"><label for="show-profile">Profile</label>
         </fieldset>
         <div class="device-stage">
           <div class="phone">
-            <img id="deliveries-screen" src="assets/home.webp?v=postage" width="700" height="1522" alt="Arrivo’s Deliveries screen with a Kyoto Paper parcel out for delivery and the floating navigation bar." fetchpriority="high">
-            <img id="profile-screen" src="assets/profile.webp" width="700" height="1522" alt="Arrivo’s Profile sheet showing a sample linked inbox, automatic import status and last check time.">
-            <img id="settings-screen" src="assets/settings.webp" width="700" height="1522" alt="Arrivo Settings with push notifications, three theme previews, carrier colours, sorting and haptics.">
+            <img id="deliveries-screen" src="assets/home.webp?v=order-photos" width="700" height="1522" alt="The Deliveries screen shows a Great Wave print from Kyoto Paper out for delivery with Japan Post, with two more parcels below." fetchpriority="high">
+            <img id="details-screen" src="assets/delivery.webp?v=order-photos" width="700" height="1522" alt="Kyoto Paper delivery details with the product photo, copy buttons for the order reference and tracking number, and Lock Screen and Edit controls.">
+            <img id="settings-screen" src="assets/settings.webp?v=order-photos" width="700" height="1522" alt="Settings opens with Profile, followed by delivery alerts, appearance and sorting.">
+            <img id="profile-screen" src="assets/profile.webp?v=order-photos" width="700" height="1522" alt="Profile shows a fictional linked inbox, its automatic import status, the last check and the option to connect another inbox.">
           </div>
         </div>
       </div>
@@ -58,12 +62,12 @@
     <section id="how" class="how wrap" aria-labelledby="how-title">
       <div>
         <p class="eyebrow">How it works</p>
-        <h2 id="how-title">It starts with a shipping confirmation.</h2>
+        <h2 id="how-title">Add a delivery.</h2>
       </div>
       <div class="methods">
-        <div class="method"><h3 class="provider-heading"><img src="assets/google-mark.svg" alt="" width="20" height="20">Connect Gmail</h3><p>Arrivo finds shipping emails in your connected Gmail accounts. Open Profile to see the last check, add an inbox or turn off imports.</p></div>
-        <div class="method"><h3>Import a confirmation</h3><p>Paste a shipping email into Arrivo. If the Inbox screen shows a personal forwarding address, you can send the confirmation there instead.</p></div>
-        <div class="method"><h3>Add a tracking number</h3><p>Enter a tracking number to follow a parcel with carriers worldwide. Its timeline shows carrier scans and an arrival estimate when the carrier provides one.</p></div>
+        <div class="method"><h3 class="provider-heading"><img src="assets/google-mark.svg" alt="" width="20" height="20">Connect Gmail</h3><p>Choose <strong>Connect an inbox</strong> in Inbox to import shipping emails from the past 30 days and check for new ones. When a confirmation includes a supported product photo, it appears on the delivery card. Tap the photo in the delivery details for a closer look.</p></div>
+        <div class="method"><h3>Import one email</h3><p>Paste a shipping confirmation from any email account into Inbox. If you see <strong>Forward an email</strong>, you can copy your personal Arrivo address and forward the message there instead.</p></div>
+        <div class="method"><h3>Enter a tracking number</h3><p>Tap the plus in Deliveries and enter the number. Let Arrivo detect the carrier or choose one yourself. Open the parcel to see its tracking history or copy its tracking number and order reference when available.</p></div>
       </div>
     </section>
 
@@ -71,8 +75,8 @@
       <div class="update-copy">
         <p class="eyebrow">Delivery updates</p>
         <h2 id="updates-title">Follow the final mile.</h2>
-        <p>Open a parcel and tap <strong>Show on Lock Screen</strong> to start a Live Activity. Its progress also appears in the Dynamic Island on supported iPhones.</p>
-        <p>In Settings, choose which stages send a push alert, such as out for delivery, ready for pickup or delivered.</p>
+        <p>Open an active delivery and tap the <strong>rings beside the pencil</strong>. A Live Activity shows the parcel’s progress on your Lock Screen and in the Dynamic Island on supported iPhones. Tap the rings again to end it.</p>
+        <p>For a notification when a parcel is ready for pickup or reaches your door, choose the alerts you want in Settings.</p>
       </div>
       <div class="island-example">
         <div class="island"><img src="assets/live-activity.webp" width="880" height="185" loading="lazy" alt="A Live Activity showing Kyoto Paper in the final mile with Japan Post."></div>
@@ -81,7 +85,7 @@
 
     <section class="privacy-note wrap" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Your inbox, your choice.</h2>
-      <div><p>You can sign in to Arrivo without connecting your inbox. When you connect Gmail, Arrivo requests read-only access to find shipping emails and extract delivery details. You can stop importing in Profile at any time.</p><a class="text-link" href="privacy/">Read our privacy policy <span aria-hidden="true">↗</span></a></div>
+      <div><p>Signing in with Google and connecting Gmail are separate choices. Connecting an inbox gives Arrivo read-only access to find delivery details. Open the gear and choose <strong>Profile</strong> to check the last import, link another inbox or stop importing.</p><a class="text-link" href="privacy/">Read our privacy policy <span aria-hidden="true">↗</span></a></div>
     </section>
   </main>
   <footer class="bar wrap"><a class="brand" href="./" aria-label="Arrivo home"><img src="assets/postage-stamp-180.png" alt="" width="40" height="40">Arrivo</a><nav aria-label="Footer"><a href="privacy/">Privacy</a><a href="mailto:joaomichel.pellizzer@gmail.com?subject=Arrivo%20support">Contact</a></nav></footer>
