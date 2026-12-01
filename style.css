@@ -129,14 +129,6 @@ footer .brand img { width: 31px; height: 31px; }
 .policy p.eyebrow { font-size: 13px; }
 .policy p.lede { font-size: 20px; margin-top: 22px; max-width: 54ch; }
 .coffee { min-height: 55vh; }
-.coffee-amounts:not([hidden]) {
-  display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 16px;
-}
-.coffee-amounts a {
-  flex: 1 1 120px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px;
-  background: #fffdf8; color: var(--burgundy); text-align: center; font-weight: 650; text-decoration: none;
-}
-.coffee-amounts a:hover { border-color: var(--burgundy); }
 @media (max-width: 740px) {
   .bar { min-height: 68px; } .brand { font-size: 30px; gap: 7px; }
   .brand img { width: 32px; height: 32px; }
