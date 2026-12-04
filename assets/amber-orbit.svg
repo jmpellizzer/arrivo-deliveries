@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <title>Amber Orbit — original Arrivo demo print</title>
+  <rect width="1000" height="1000" fill="#f3e8cd"/>
+  <defs>
+    <clipPath id="print"><rect x="70" y="70" width="860" height="860"/></clipPath>
+  </defs>
+  <g clip-path="url(#print)">
+    <rect x="70" y="70" width="860" height="860" fill="#e5cfa5"/>
+    <circle cx="661" cy="305" r="152" fill="#c75536"/>
+    <path d="M-50 910 549 311 928 690 928 1010H-50Z" fill="#83896c"/>
+    <path d="m549 311 379 379v320H549Z" fill="#6c765d"/>
+    <path d="M-110 832 290 432q65-65 130 0l588 588H-110Z" fill="#244943"/>
+    <g fill="none" stroke="#e8d8b7" stroke-width="8">
+      <path d="m-74 898 389-389q40-40 80 0l546 546"/>
+      <path d="m-53 919 389-389q19-19 38 0l546 546"/>
+      <path d="m-32 940 387-387 546 546"/>
+    </g>
+    <path d="m393 1068 390-390q55-55 110 0l186 186v204Z" fill="#dfa550"/>
+    <path d="m556 1070 319-319q13-13 26 0l170 170v149Z" fill="#bd7246"/>
+    <path d="m710 1070 211-211 150 150v61Z" fill="#b14e38"/>
+  </g>
+</svg>
