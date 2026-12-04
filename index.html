@@ -17,86 +17,88 @@
   <link rel="icon" href="assets/postage-stamp-48.png">
   <link rel="apple-touch-icon" href="assets/postage-stamp-180.png">
   <link rel="preload" href="assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=parcel-tour">
-  <script src="tour.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=pocket-tour-1">
+  <script src="tour.js?v=pocket-tour-1" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="bar wrap">
     <a class="brand" href="./" aria-label="Arrivo home"><img src="assets/postage-stamp-180.png" alt="" width="40" height="40">Arrivo</a>
-    <nav aria-label="Main navigation"><a href="#how">How it works</a><a href="privacy/">Privacy</a><a class="contact" href="mailto:joaomichel.pellizzer@gmail.com?subject=Arrivo%20support">Get in touch <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><span class="release">iPhone beta</span><a href="#how">How it works</a><a href="privacy/">Privacy</a><a class="contact" href="mailto:joaomichel.pellizzer@gmail.com?subject=Arrivo%20support">Get in touch <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div class="intro">
-        <p class="eyebrow"><span class="postal-line" aria-hidden="true"></span> Parcel tracking for iPhone</p>
-        <h1 id="headline">The post,<br>in your <em>pocket.</em></h1>
-        <p class="lede">Arrivo can track parcels automatically from Gmail and show product photos from your orders. Start a Live Activity to follow a delivery from your Lock Screen.</p>
-        <a class="action" href="#preview">Try the iPhone preview <span aria-hidden="true">↓</span></a>
-        <p class="release">Free to use <span aria-hidden="true">·</span> Currently in beta</p>
-      </div>
-      <figure class="still">
-        <img class="parcel-photo" src="assets/wrapped-parcel.webp" srcset="assets/wrapped-parcel-small.webp 540w, assets/wrapped-parcel.webp 1040w" sizes="(max-width: 760px) 94vw, 47vw" width="1040" height="1300" fetchpriority="high" alt="A brown paper parcel, tied by hand, resting on a burgundy envelope.">
-        <figcaption class="slip">
-          <div class="slip-top"><span class="ink-dot"></span> Out for delivery</div>
-          <div class="slip-bottom"><strong>Morrowfold Studio</strong><span>Sample parcel</span></div>
-        </figcaption>
-      </figure>
-    </section>
-    <section class="tour wrap" id="preview" aria-labelledby="tour-title">
-      <div class="tour-intro">
-        <p class="eyebrow">Inside Arrivo</p>
-        <h2 id="tour-title">Follow an art print<br> home.</h2>
-      </div>
-      <fieldset class="tour-options">
-        <legend class="sr-only">Choose a feature to try with a sample parcel</legend>
-        <label><input id="track-view" type="radio" name="feature" aria-controls="tracking-demo" aria-describedby="tracking-note" checked><span>Automatic tracking</span></label>
-        <label><input id="photos-view" type="radio" name="feature" aria-controls="photos-demo" aria-describedby="photos-note"><span>Product photos</span></label>
-        <label><input id="live-view" type="radio" name="feature" aria-controls="live-demo" aria-describedby="live-note"><span>Live Activities</span></label>
-      </fieldset>
-      <div class="tour-notes">
-        <p class="tracking-copy" id="tracking-note">Connect Gmail once. When a shop sends a shipping email, Arrivo picks out the parcel and follows its carrier updates. Its shipping email and carrier scans appear in one timeline.</p>
-        <p class="photos-copy" id="photos-note">When a supported order email includes a product photo, Arrivo keeps it with the parcel. Tap the print for a closer look. Orders with several photos have a swipeable gallery.</p>
-        <p class="live-copy" id="live-note">Tap the rings on an active parcel to start a Live Activity. Follow its progress on the Lock Screen and in the Dynamic Island on supported iPhones.</p>
-      </div>
-      <div class="demo-stage">
-        <div class="demo-panel" id="tracking-demo">
-          <div class="phone">
-            <img src="assets/app-deliveries.webp" loading="lazy" alt="Morrowfold Studio’s Amber Orbit art print is out for delivery with Folio Relay." width="550" height="1195">
-            <button type="button" class="hotspot parcel-hit" data-open-feature="photos-view" aria-label="Open the Morrowfold Studio parcel"></button>
-            <article id="sample-email" class="sample-email" aria-label="Sample shipping email" hidden>
-              <p class="eyebrow">Sample shipping email</p>
+    <article id="preview" class="story" aria-label="Interactive iPhone parcel tour">
+      <nav class="chapter-nav" aria-label="Tour chapters">
+        <a href="#overview">Overview</a>
+        <a href="#tracking">Automatic tracking</a>
+        <a href="#photos">Product photos</a>
+        <a href="#activity">Lock Screen</a>
+      </nav>
+      <div class="chapters">
+        <section class="chapter" id="overview">
+          <div class="caption">
+            <p class="kicker">Parcel tracking for iPhone</p>
+            <h1>The post,<br> in your <em>pocket.</em></h1>
+            <p class="blurb">Arrivo brings your orders and carrier updates together. Follow one art print on its way home.</p>
+            <a class="step-action" href="#tracking">Follow the parcel <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="screen" data-screen="overview">
+            <img src="assets/app-deliveries.webp" width="550" height="1195" alt="Arrivo’s Deliveries screen with the Amber Orbit art print from Morrowfold Studio." fetchpriority="high">
+            <a class="hotspot parcel-hit" href="#photos" aria-label="Open the Morrowfold Studio parcel"></a>
+          </div>
+        </section>
+        <section class="chapter" id="tracking">
+          <div class="caption">
+            <p class="kicker">Automatic tracking</p>
+            <h2>It starts with<br> an <em>email.</em></h2>
+            <p class="blurb">Connect Gmail and Arrivo finds the shipping details in your order emails. Carrier scans join the same timeline.</p>
+            <button type="button" class="step-action js-only" id="email-action" aria-controls="sample-email" aria-expanded="true">See the matched parcel <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="screen" data-screen="tracking">
+            <img src="assets/app-deliveries.webp" alt="The matching Morrowfold Studio parcel in Arrivo." width="550" height="1195">
+            <div class="mail-screen" id="sample-email">
+              <div class="mail-status" aria-hidden="true">9:41 <i></i></div>
+              <p class="mail-label">Sample shipping email</p>
+              <p class="mail-from">Morrowfold Studio</p>
               <h3>Your print is on its way.</h3>
-              <p class="sender">From Morrowfold Studio</p>
-              <p>We’ve packed your Amber Orbit art print. Folio Relay will bring it to your door.</p>
+              <img src="assets/amber-orbit.svg" alt="" width="90" height="90">
+              <p>We’ve packed your <strong>Amber Orbit</strong> art print. Folio Relay will bring it to your door.</p>
               <dl><dt>Order</dt><dd>MF1042</dd><dt>Tracking</dt><dd>FR0000001042</dd></dl>
-              <img src="assets/amber-orbit.svg" width="70" height="70" loading="lazy" alt="">
-            </article>
+            </div>
           </div>
-          <button type="button" class="demo-action" id="email-action" aria-controls="sample-email" aria-expanded="false">View sample shipping email</button>
-        </div>
-        <div class="demo-panel" id="photos-demo">
-          <div class="phone">
-            <img src="assets/app-parcel.webp" loading="lazy" alt="Parcel details with the product photo from the shipping email and a Live Activity control at the top right." width="550" height="1195">
-            <a class="hotspot photo-hit" href="assets/amber-orbit.svg" data-open-photo aria-label="Enlarge the Amber Orbit product photo"></a>
-            <button type="button" class="hotspot rings-hit" data-open-feature="live-view" aria-label="Show this parcel on the Lock Screen"></button>
+        </section>
+        <section class="chapter" id="photos">
+          <div class="caption">
+            <p class="kicker">Product photos</p>
+            <h2>See what’s<br> <em>inside.</em></h2>
+            <p class="blurb">A product photo from a supported order email stays with its parcel. Tap to look closer, or swipe through orders with several photos.</p>
+            <a class="step-action" href="assets/amber-orbit.svg" data-open-photo>Enlarge the print <span aria-hidden="true">↗</span></a>
           </div>
-          <a class="demo-action photo-action" href="assets/amber-orbit.svg" data-open-photo>Enlarge the product photo</a>
-        </div>
-        <div class="demo-panel" id="live-demo">
-          <div class="phone">
-            <img id="lock-screen" src="assets/lock-out.webp" loading="lazy" alt="Sample Lock Screen. Morrowfold Studio, Folio Relay. Out for delivery. Carrier scan at 8:42." width="550" height="1195">
-            <button type="button" class="hotspot activity-hit" data-scan aria-label="Play the next sample carrier scan"></button>
+          <div class="screen" data-screen="photos">
+            <img src="assets/app-parcel.webp" alt="The parcel detail shows the purchased Amber Orbit print, its tracking number and its history." width="550" height="1195">
+            <a class="hotspot photo-hit" href="assets/amber-orbit.svg" data-open-photo aria-label="Enlarge the Amber Orbit art print"></a>
+            <a class="hotspot rings-hit" href="#activity" aria-label="Preview the Live Activity"></a>
           </div>
-          <button type="button" class="demo-action" id="scan-action" data-scan aria-controls="lock-screen">Preview the delivery scan</button>
-        </div>
-        <p class="sr-only" aria-live="polite" id="demo-feedback"></p>
+        </section>
+        <section class="chapter" id="activity">
+          <div class="caption">
+            <p class="kicker">Live Activities</p>
+            <h2>On your<br> <em>Lock Screen.</em></h2>
+            <p class="blurb">Start a Live Activity for a parcel. When the carrier reports a new scan, you can see its progress while your iPhone is locked.</p>
+            <button class="step-action js-only" type="button" id="scan-action" data-scan aria-controls="lock-screen">Play the delivery scan <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="screen" data-screen="activity">
+            <img id="lock-screen" src="assets/lock-out.webp" alt="Sample iPhone Lock Screen. Morrowfold Studio’s parcel is out for delivery at 8:42." width="550" height="1195">
+            <button type="button" class="hotspot activity-hit js-only" data-scan aria-label="Play or replay the sample delivery scan"></button>
+          </div>
+        </section>
       </div>
       <dialog class="photo-viewer" aria-labelledby="photo-title">
         <div class="photo-bar"><h3 id="photo-title">Amber Orbit art print</h3><form method="dialog"><button autofocus>Close</button></form></div>
-        <img src="assets/amber-orbit.svg" loading="lazy" width="1000" height="1000" alt="An orange sun over overlapping ochre, olive and pine-green mountains.">
+        <img src="assets/amber-orbit.svg" width="1000" height="1000" loading="lazy" alt="An orange sun over overlapping ochre, olive and pine-green mountains.">
       </dialog>
-    </section>
+      <p class="sr-only" aria-live="polite" id="demo-feedback"></p>
+    </article>
     <section id="journey" class="journey" aria-labelledby="journey-title">
       <div class="wrap split">
         <div class="section-intro">

@@ -1,55 +1,128 @@
-const tour = document.querySelector('#preview');
-const email = tour.querySelector('#sample-email');
-const emailAction = tour.querySelector('#email-action');
-const scanAction = tour.querySelector('#scan-action');
-const lockScreen = tour.querySelector('#lock-screen');
-const initialScan = { src: lockScreen.getAttribute('src'), alt: lockScreen.alt };
-const feedback = tour.querySelector('#demo-feedback');
-const viewer = tour.querySelector('.photo-viewer');
+const story = document.querySelector('.story');
+const chapters = Array.from(story.querySelectorAll('.chapter'));
+const links = Array.from(story.querySelectorAll('.chapter-nav a'));
+const feedback = document.querySelector('#demo-feedback');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const tallScreen = matchMedia('(min-height: 610px)');
+const legibleScreen = matchMedia('(min-width: 350px)');
+const ui = chapters.map(chapter => ({
+  caption: chapter.querySelector('.caption'),
+  screen: chapter.querySelector('.screen'),
+}));
+const menu = story.querySelector('.chapter-nav');
+let stage, observer, stageSize, current = -1;
 
-tour.dataset.interactive = 'true';
-
-tour.querySelectorAll('input[name="feature"]').forEach(input => {
-  input.addEventListener('change', () => { feedback.textContent = ''; });
-});
-
-tour.querySelectorAll('[data-open-feature]').forEach(button => {
-  button.addEventListener('click', () => {
-    const choice = document.getElementById(button.dataset.openFeature);
-    choice.click();
-    choice.focus({ preventScroll: true });
+function setChapter(index) {
+  if (index === current) return;
+  current = index;
+  story.dataset.show = chapters[index].id;
+  ui.forEach(({caption, screen}, i) => {
+    for (const el of [caption, screen]) {
+      el.inert = i !== index;
+      el.setAttribute('aria-hidden', String(i !== index));
+    }
+    if (i === index) links[i].setAttribute('aria-current', 'step');
+    else links[i].removeAttribute('aria-current');
   });
+}
+
+function syncChapter() {
+  const edge = document.querySelector('header.bar').getBoundingClientRect().height + stage.clientHeight * 0.35;
+  let index = 0;
+  chapters.forEach((chapter, i) => {
+    if (chapter.getBoundingClientRect().top <= edge) index = i;
+  });
+  setChapter(index);
+}
+
+function watchChapters() {
+  observer?.disconnect();
+  const top = Math.floor(document.querySelector('header.bar').offsetHeight + stage.clientHeight * .35);
+  const bottom = Math.max(0, document.documentElement.clientHeight - top - 4);
+  observer = new IntersectionObserver(syncChapter, { rootMargin: `-${top}px 0px -${bottom}px 0px` });
+  chapters.forEach(chapter => observer.observe(chapter));
+  syncChapter();
+}
+
+function configureTour() {
+  const pin = tallScreen.matches && legibleScreen.matches && !reducedMotion.matches;
+  if (pin === Boolean(stage)) return;
+  if (pin) {
+    stage = document.createElement('div');
+    stage.className = 'stage';
+    stage.innerHTML = '<div class="stage-inner"><div class="captions"></div><div class="instrument"><div class="print-sheet" aria-hidden="true"><img src="assets/amber-orbit.svg" alt=""></div><div class="handset"><div class="glass"></div></div></div></div>';
+    story.prepend(stage);
+    for (const {caption,screen} of ui) {
+      stage.querySelector('.captions').append(caption);
+      stage.querySelector('.glass').append(screen);
+    }
+    stage.querySelector('.stage-inner').append(menu);
+    story.classList.add('pinned');
+    watchChapters();
+    stageSize = new ResizeObserver(watchChapters);
+    stageSize.observe(stage);
+  } else {
+    observer.disconnect();
+    stageSize.disconnect();
+    ui.forEach(({caption, screen}, i) => {
+      for (const el of [caption, screen]) {
+        el.inert = false;
+        el.removeAttribute('aria-hidden');
+        chapters[i].append(el);
+      }
+    });
+    story.prepend(menu);
+    links.forEach(link => link.removeAttribute('aria-current'));
+    stage.remove();
+    stage = null;
+    current = -1;
+    story.classList.remove('pinned');
+    delete story.dataset.show;
+  }
+}
+story.classList.add('interactive');
+configureTour();
+for (const query of [tallScreen, legibleScreen, reducedMotion]) query.addEventListener('change', configureTour);
+window.addEventListener('pageshow', () => { if (stage) syncChapter(); });
+story.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!stage || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const index = chapters.findIndex(chapter => '#' + chapter.id === link.hash);
+  if (index < 0) return;
+  // Move keyboard focus out of an outgoing screen before it becomes inert.
+  if (!menu.contains(link)) links[index].focus({preventScroll:true});
+  // A repeated link to the current hash must scroll back to that chapter as well.
+  chapters[index].scrollIntoView({block:'start', behavior:'instant'});
+  setChapter(index);
 });
 
+const email = document.querySelector('#sample-email');
+const emailAction = document.querySelector('#email-action');
 emailAction.addEventListener('click', () => {
   email.hidden = !email.hidden;
   emailAction.setAttribute('aria-expanded', String(!email.hidden));
-  emailAction.textContent = email.hidden ? 'View sample shipping email' : 'See the matched parcel';
-  feedback.textContent = email.hidden ? 'Morrowfold Studio’s parcel is in Deliveries.' : email.innerText;
-  tour.querySelector('.parcel-hit').hidden = !email.hidden;
+  emailAction.firstChild.textContent = email.hidden ? 'View the shipping email ' : 'See the matched parcel ';
+  feedback.textContent = email.hidden ? 'Morrowfold Studio’s matching order is in Deliveries.' : 'The sample shipping email is open.';
 });
 
-tour.querySelectorAll('[data-open-photo]').forEach(link => {
+const viewer = story.querySelector('dialog');
+for (const link of story.querySelectorAll('[data-open-photo]')) {
   link.addEventListener('click', event => {
     if (!viewer.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     viewer.showModal();
   });
-});
-
-viewer.addEventListener('click', event => {
-  if (event.target === viewer) viewer.close();
-});
-
-function advanceScan() {
-  const delivered = lockScreen.getAttribute('src') === initialScan.src;
-  lockScreen.src = delivered ? 'assets/lock-delivered.webp' : initialScan.src;
-  lockScreen.alt = delivered
-    ? 'Sample Lock Screen. Morrowfold Studio, Folio Relay. Delivered. Carrier scan at 14:08.'
-    : initialScan.alt;
-  scanAction.textContent = delivered ? 'Replay the earlier scan' : 'Preview the delivery scan';
-  feedback.textContent = delivered ? 'Parcel delivered at 14:08.' : 'Out for delivery at 8:42.';
-  tour.querySelector('.activity-hit').setAttribute('aria-label', delivered ? 'Replay the earlier sample carrier scan' : 'Play the next sample carrier scan');
 }
+viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
 
-tour.querySelectorAll('[data-scan]').forEach(button => button.addEventListener('click', advanceScan));
+const lock = document.querySelector('#lock-screen');
+const initialScan = {src:lock.getAttribute('src'), alt:lock.alt};
+for (const button of story.querySelectorAll('[data-scan]')) {
+  button.addEventListener('click', () => {
+    const delivered = lock.getAttribute('src') === initialScan.src;
+    lock.src = delivered ? 'assets/lock-delivered.webp' : initialScan.src;
+    lock.alt = delivered ? 'Sample iPhone Lock Screen. Morrowfold Studio’s parcel was delivered at 14:08.' : initialScan.alt;
+    document.querySelector('#scan-action').firstChild.textContent = delivered ? 'Replay the scan ' : 'Play the delivery scan ';
+    feedback.textContent = lock.alt;
+  });
+}
