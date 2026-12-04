@@ -17,8 +17,9 @@
   <link rel="icon" href="assets/postage-stamp-48.png">
   <link rel="apple-touch-icon" href="assets/postage-stamp-180.png">
   <link rel="preload" href="assets/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=pocket-tour-1">
+  <link rel="stylesheet" href="style.css?v=pocket-tour-2">
   <script src="tour.js?v=pocket-tour-1" defer></script>
+  <script src="app-store.js" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +41,10 @@
             <p class="kicker">Parcel tracking for iPhone</p>
             <h1>The post,<br> in your <em>pocket.</em></h1>
             <p class="blurb">Arrivo brings your orders and carrier updates together. Follow one art print on its way home.</p>
-            <a class="step-action" href="#tracking">Follow the parcel <span aria-hidden="true">↓</span></a>
+            <div class="overview-actions">
+              <a class="app-store-badge" id="app-store-download" hidden><img src="assets/download-on-the-app-store.svg" alt="Download Arrivo on the App Store" width="120" height="40"></a>
+              <a class="step-action" href="#tracking">Follow the parcel <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
           <div class="screen" data-screen="overview">
             <img src="assets/app-deliveries.webp" width="550" height="1195" alt="Arrivo’s Deliveries screen with the Amber Orbit art print from Morrowfold Studio." fetchpriority="high">

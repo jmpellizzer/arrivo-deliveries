@@ -111,6 +111,10 @@ body:has(.policy) footer { border-top: 1px solid var(--line); }
   text-decoration:underline;text-underline-offset:5px;text-decoration-color:#b8a19b;cursor:pointer;
 }
 .step-action:hover {text-decoration-color:currentColor}
+.overview-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;margin-top:20px}
+.overview-actions .step-action {margin-top:0}
+.app-store-badge:not([hidden]) {display:inline-flex;align-items:center;min-height:44px;border-radius:6px}
+.app-store-badge img {display:block;width:auto;height:40px}
 .step-action span {font:500 17px/1 system-ui}
 .step-action:focus-visible, .chapter-nav a:focus-visible, .photo-bar button:focus-visible {outline:2px solid var(--wine);outline-offset:3px}
 .js-only {display:none}.interactive .step-action.js-only{display:inline-flex}
@@ -202,6 +206,7 @@ body:has(.policy) footer { border-top: 1px solid var(--line); }
   .caption br{display:none}
   .blurb {font-size:clamp(14px,2.4vw,16px);line-height:1.42;max-width:42ch;margin-top:8px}
   .step-action {margin-top:2px;font-size:13px;gap:10px;min-height:36px}
+  .overview-actions {margin-top:8px}
   .captions {align-self:start}.captions .caption{align-self:start}
   .instrument {height:100%;align-self:center;min-height:0}
   .handset {width:auto;height:auto;max-width:var(--screen-width);width:min(var(--screen-width),calc((100svh - 315px)*.46));padding:4px}
